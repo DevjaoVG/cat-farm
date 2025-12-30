@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbssesixpj2bx"]
+
+[ext_resource type="Script" uid="uid://dhj01xiucxs3o" path="res://scene/components/day_and_night_component.gd" id="1_1ytuk"]
+
+[sub_resource type="Gradient" id="Gradient_1ytuk"]
+offsets = PackedFloat32Array(0.03264095, 0.15430267, 0.32344213, 0.47477746, 0.5934718, 0.6706231, 0.7655786, 1)
+colors = PackedColorArray(0.0016582006, 0.0976863, 0.5013131, 1, 0.1891109, 0.3686649, 0.9999607, 1, 0.46011883, 0.6081693, 0.9999972, 1, 0.84032404, 0.77696633, 0.9999997, 1, 0.99999887, 0.8697362, 0.85189277, 1, 0.9981429, 0.9853913, 0.8024868, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j7m33"]
+gradient = SubResource("Gradient_1ytuk")
+
+[node name="DayAndNightComponent" type="CanvasModulate"]
+script = ExtResource("1_1ytuk")
+gradient_day_and_night = SubResource("GradientTexture1D_j7m33")
