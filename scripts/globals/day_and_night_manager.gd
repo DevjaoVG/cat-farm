@@ -5,7 +5,7 @@ const MINUTES_PER_HOUR: int = 60
 const GAME_MINUTE_DURATION: float = TAU / MINUTES_PER_DAY
 
 var initial_day: int = 1
-var initial_hour: int = 6
+var initial_hour: int = 17
 var initial_minute: int = 0
 
 var current_day: int
@@ -13,7 +13,7 @@ var current_hour: int
 var current_minute: int
 
 var time: float
-var game_speed: float = 1
+var game_speed: float = 10 # TESTE
 
 signal game_time(time: float)
 signal time_tick(day: int, hour: int, minute: int)
