@@ -1,10 +1,13 @@
-[gd_scene load_steps=4 format=4 uid="uid://cm6uc25ywqvb1"]
+[gd_scene load_steps=5 format=4 uid="uid://cm6uc25ywqvb1"]
 
 [ext_resource type="TileSet" uid="uid://cx6w7pusha614" path="res://tileassets/game_tile_asset.tres" id="1_oslhu"]
+[ext_resource type="PackedScene" uid="uid://bbssesixpj2bx" path="res://scene/components/day_and_night_component.tscn" id="1_vf88b"]
 [ext_resource type="PackedScene" uid="uid://c3ghypenvyr1n" path="res://scene/characters/player/player.tscn" id="2_c1v1s"]
 [ext_resource type="PackedScene" uid="uid://c0kgjysnrltui" path="res://scene/ui/game_screen.tscn" id="3_c1v1s"]
 
 [node name="TestSceneGameScreenUi" type="Node2D"]
+
+[node name="DayAndNightComponent" parent="." instance=ExtResource("1_vf88b")]
 
 [node name="GameTileMap" type="Node2D" parent="."]
 
