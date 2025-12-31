@@ -1,4 +1,4 @@
-# 🐱 Cat-FarmPlayer
+# 🐱 Cat-Farm
 
 **Cat-Farm** é um jogo top-down inspirado em **Stardew Valley**, desenvolvido em Godot, onde você controla um gatinho fazendeiro em um mundo aconchegante habitado por NPCs felinos. Plante, explore, interaja e construa sua fazenda cheia de charme e personalidade.
 
@@ -8,9 +8,9 @@
 
 **Cat-Farm** é um jogo indie top-down em desenvolvimento, criado usando a **Godot Engine** e inspirado em **Stardew Valley**. O projeto propõe uma experiência relaxante e acolhedora, ambientada em um mundo onde todos os personagens seram gatinhos.
 
-O jogador assume o papel de um gato fazendeiro, responsável por cuidar de sua própria fazenda, interagir com outros moradores felinos, explorar o ambiente e evoluir seu espaço ao longo do tempo. A proposta do jogo valoriza a progressão gradual, a liberdade de escolha e a criação de vínculos dentro do universo do jogo.
+O jogador assume o papel de um gato fazendeiro, responsável por cuidar de sua própria fazenda, interagir com outros moradores felinos, explorar o ambiente e evoluir seu espaço ao longo do tempo.
 
-**Cat-Farm** também tem caráter **técnico** e **educacional**, servindo como um projeto de estudo e aprimoramento no **desenvolvimento de software**. O projeto explora conceitos como organização de **classes,** **sistemas reutilizáveis**, **lógica orientada a componentes**, interações com NPCs e boas práticas de **lógica de programação**, sempre com foco em desempenho e escalabilidade.
+**Cat-Farm** também tem caráter **técnico** e **educacional**, servindo como um projeto de estudo e aprimoramento no **desenvolvimento de software**. O projeto explora conceitos como organização de **classes,** **sistemas reutilizáveis**, **lógica orientada a componentes** e boas práticas de **lógica de programação**, sempre com foco em desempenho e escalabilidade.
 
 Atualmente, o jogo encontra-se em desenvolvimento ativo, com novas funcionalidades sendo implementadas, buscando uma base sólida tanto para a jogabilidade quanto para futuras expansões.
 
@@ -35,13 +35,13 @@ Atualmente, o projeto conta com as seguintes funcionalidades implementadas:
 
 Atualmente, o projeto **Cat-Farm** ainda não possui uma cena principal de demonstração jogável. O desenvolvimento encontra-se em fase inicial, com foco na implementação e testes de sistemas básicos.
 
-Para visualizar e testar as funcionalidades já implementadas, recomenda-se executar a **cena de objetos**, onde é possível verificar interações como uso de ferramentas e coleta de itens.
+Para visualizar e testar as funcionalidades já implementadas, recomenda-se executar a **cena de demonstração**, onde é possível verificar interações como uso de ferramentas e coleta de itens.
 
 ### Passos para execução:
 
 1. Clone este repositório.
 2. Abra o projeto na Godot Engine.
-3. No pasta "scene" e depois "test", localize a cena de objetos "test_scene_objects.tscn".
+3. No pasta "scene" e depois "test", localize a cena de objetos "test_scene_demo.tscn".
 4. Execute a cena.
 
 ⚠️ Observação: O projeto está em desenvolvimento ativo e novas cenas e sistemas serão adicionados futuramente.
