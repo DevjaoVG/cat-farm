@@ -6,3 +6,12 @@ enum Tools {
 	TillGround,
 	WaterCrops
 }
+
+enum GroundStates {
+	Seed,
+	Germination,
+	Ground,
+	Reproduction,
+	Maturity,
+	Harvesting
+}

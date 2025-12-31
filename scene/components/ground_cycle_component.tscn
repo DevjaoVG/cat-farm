@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwclc7x077lg2"]
+
+[ext_resource type="Script" uid="uid://10u05v1ay522" path="res://scene/components/ground_cycle_component.gd" id="1_vtnsl"]
+
+[node name="GroundCycleComponent" type="Node"]
+script = ExtResource("1_vtnsl")
