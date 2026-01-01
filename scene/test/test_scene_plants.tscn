@@ -1,12 +1,13 @@
-[gd_scene load_steps=6 format=4 uid="uid://bqnmfe16ea0p"]
+[gd_scene load_steps=7 format=4 uid="uid://bqnmfe16ea0p"]
 
 [ext_resource type="PackedScene" uid="uid://bbssesixpj2bx" path="res://scene/components/day_and_night_component.tscn" id="1_7hvah"]
 [ext_resource type="TileSet" uid="uid://cx6w7pusha614" path="res://tileassets/game_tile_asset.tres" id="2_3h62a"]
 [ext_resource type="PackedScene" uid="uid://c3ghypenvyr1n" path="res://scene/characters/player/player.tscn" id="3_b4avm"]
 [ext_resource type="PackedScene" uid="uid://c0kgjysnrltui" path="res://scene/ui/game_screen.tscn" id="4_hvk3n"]
 [ext_resource type="PackedScene" uid="uid://lq8262qqci71" path="res://scene/objects/plants/wheat.tscn" id="5_3h62a"]
+[ext_resource type="PackedScene" uid="uid://cfy3fuje1gtdl" path="res://scene/objects/plants/tomato.tscn" id="6_b4avm"]
 
-[node name="TestSceneGameScreenUi" type="Node2D"]
+[node name="TestScenePlants" type="Node2D"]
 
 [node name="DayAndNightComponent" parent="." instance=ExtResource("1_7hvah")]
 
@@ -29,3 +30,6 @@ position = Vector2(306, 173)
 
 [node name="Wheat" parent="." instance=ExtResource("5_3h62a")]
 position = Vector2(306, 184)
+
+[node name="Tomato" parent="." instance=ExtResource("6_b4avm")]
+position = Vector2(325, 184)
