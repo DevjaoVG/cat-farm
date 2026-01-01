@@ -3,6 +3,7 @@ extends Node
 
 @export var current_ground_state: DataTypes.GroundStates = DataTypes.GroundStates.Germination
 @export_range(5, 10) var days_until_harvest = 5
+@export var initial_index_sprite: int = 0
 
 var watering: bool
 var starting_day: int
@@ -38,7 +39,7 @@ func ground_states(starting_day: int, current_day: int) -> void:
 	var ground_days_passed: int = (current_day - starting_day) 
 	var ground_state_index: int = ground_days_passed % num_states
 	
-	current_ground_state = ground_state_index
+	current_ground_state = initial_index_sprite + ground_state_index
 	
 	if current_ground_state == DataTypes.GroundStates.Maturity:
 		maturity.emit() # emite sinal

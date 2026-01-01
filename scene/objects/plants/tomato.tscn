@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://cfy3fuje1gtdl"]
+
+[ext_resource type="Script" uid="uid://dc1uagoo14isw" path="res://scene/objects/plants/tomato.gd" id="1_c5p2i"]
+[ext_resource type="Texture2D" uid="uid://gve5ek85be4t" path="res://assets/game/objects/basic_plants.png" id="2_naevt"]
+[ext_resource type="PackedScene" uid="uid://dwclc7x077lg2" path="res://scene/components/ground_cycle_component.tscn" id="3_bp8oh"]
+[ext_resource type="PackedScene" uid="uid://chhmk3ageilmi" path="res://scene/components/hurt_component.tscn" id="4_n86x2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13lpr"]
+size = Vector2(13, 6)
+
+[node name="Tomato" type="Node2D"]
+script = ExtResource("1_c5p2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_naevt")
+hframes = 6
+vframes = 2
+frame = 7
+
+[node name="GroundCycleComponent" parent="." instance=ExtResource("3_bp8oh")]
+initial_index_sprite = 7
+
+[node name="HurtComponent" parent="." instance=ExtResource("4_n86x2")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent"]
+position = Vector2(-0.5, 4)
+shape = SubResource("RectangleShape2D_13lpr")
