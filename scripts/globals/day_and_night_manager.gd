@@ -5,7 +5,7 @@ const MINUTES_PER_HOUR: int = 60
 const GAME_MINUTE_DURATION: float = TAU / MINUTES_PER_DAY
 
 var initial_day: int = 1
-var initial_hour: int = 17
+var initial_hour: int = 6
 var initial_minute: int = 0
 
 var current_day: int
@@ -13,10 +13,11 @@ var current_hour: int
 var current_minute: int
 
 var time: float
-var game_speed: float = 10 # TESTE
+var game_speed: float = 1000 # TESTE
 
 signal game_time(time: float)
 signal time_tick(day: int, hour: int, minute: int)
+signal time_tick_day(day: int) 
 
 
 # Called when the node enters the scene tree for the first time.
@@ -43,3 +44,4 @@ func recalculate_time() -> void:
 	var minute: int = int(total_minutes % MINUTES_PER_HOUR)
 	
 	time_tick.emit(day, hour, minute)
+	time_tick_day.emit(day)
