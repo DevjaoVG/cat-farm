@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3aenhlqewqkn"]
+
+[ext_resource type="Script" uid="uid://dokb3744m6a7d" path="res://scene/components/tilling_dirt_component.gd" id="1_8l45y"]
+
+[node name="TillingDirtComponent" type="Node"]
+script = ExtResource("1_8l45y")
