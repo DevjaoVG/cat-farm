@@ -13,7 +13,7 @@ var current_hour: int
 var current_minute: int
 
 var time: float
-var game_speed: float = 1000 # TESTE
+var game_speed: float = 1 # TESTE
 
 signal game_time(time: float)
 signal time_tick(day: int, hour: int, minute: int)

@@ -1,8 +1,8 @@
 [gd_scene load_steps=54 format=3 uid="uid://c3ghypenvyr1n"]
 
 [ext_resource type="Script" uid="uid://bjke07p7m73ys" path="res://scene/characters/player/player.gd" id="1_vpl7h"]
-[ext_resource type="Texture2D" uid="uid://4olfxhsq48ix" path="res://art/character/basic_charakter_actions.png" id="2_r3exm"]
-[ext_resource type="Texture2D" uid="uid://b7a3oab1kt6bj" path="res://art/character/basic_charakter_spritesheet.png" id="3_ajtot"]
+[ext_resource type="Texture2D" uid="uid://4olfxhsq48ix" path="res://assets/game/character/basic_charakter_actions.png" id="2_r3exm"]
+[ext_resource type="Texture2D" uid="uid://b7a3oab1kt6bj" path="res://assets/game/character/basic_charakter_spritesheet.png" id="3_ajtot"]
 [ext_resource type="Script" uid="uid://k684hheow5h5" path="res://scripts/state_machine/node_state_machine.gd" id="4_nptl2"]
 [ext_resource type="Script" uid="uid://buc3de4ukbqe3" path="res://scene/characters/player/idle_state.gd" id="5_rhwm1"]
 [ext_resource type="Script" uid="uid://btmft62lp3cqm" path="res://scene/characters/player/walk_state.gd" id="6_8begn"]

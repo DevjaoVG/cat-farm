@@ -39,7 +39,7 @@ func get_cell() -> void:
 	#distancia do jogador com base na posição da celula
 	local_cell_position = grass_tile_map.map_to_local(cell_position)
 	distance = player.global_position.distance_to(local_cell_position)
-	
+
 	#Debug
 	#print("mousePosition: ", mouse_position, " local_cell_position", local_cell_position)
 	#print("cellSourdIDGrass: ", grass_cell_source_id, " Distance", distance)
