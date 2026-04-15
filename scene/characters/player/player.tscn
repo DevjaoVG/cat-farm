@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3 uid="uid://c3ghypenvyr1n"]
+[gd_scene format=3 uid="uid://c3ghypenvyr1n"]
 
 [ext_resource type="Script" uid="uid://bjke07p7m73ys" path="res://scene/characters/player/player.gd" id="1_vpl7h"]
 [ext_resource type="Texture2D" uid="uid://4olfxhsq48ix" path="res://assets/game/character/basic_charakter_actions.png" id="2_r3exm"]
@@ -400,58 +400,59 @@ radius = 4.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_uy7wp"]
 radius = 4.2426405
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=1550575200]
 collision_layer = 2
 script = ExtResource("1_vpl7h")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=294125941]
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_stjjq")
 animation = &"idle_down"
 autoplay = "idle_down"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1095591415]
 visibility_layer = 2
 position = Vector2(0, -3)
 shape = SubResource("CircleShape2D_viwsh")
 
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_node_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1981465928 node_paths=PackedStringArray("initial_node_state")]
 script = ExtResource("4_nptl2")
 initial_node_state = NodePath("idle")
 
-[node name="idle" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "animated_sprite_2d")]
+[node name="idle" type="Node" parent="StateMachine" unique_id=1582768562 node_paths=PackedStringArray("player", "animated_sprite_2d")]
 script = ExtResource("5_rhwm1")
 player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 
-[node name="walk" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "animated_sprite_2d")]
+[node name="walk" type="Node" parent="StateMachine" unique_id=177429297 node_paths=PackedStringArray("player", "animated_sprite_2d")]
 script = ExtResource("6_8begn")
 player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 
-[node name="chopping" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "animated_sprite_2d", "collision_shape_2d")]
+[node name="chopping" type="Node" parent="StateMachine" unique_id=339287500 node_paths=PackedStringArray("player", "animated_sprite_2d", "collision_shape_2d")]
 script = ExtResource("7_c8ca6")
 player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 collision_shape_2d = NodePath("../../HitComponent/HitComponentCollisionShape2D")
 
-[node name="tilling" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "animated_sprite_2d")]
+[node name="tilling" type="Node" parent="StateMachine" unique_id=1828925978 node_paths=PackedStringArray("player", "animated_sprite_2d")]
 script = ExtResource("8_t7paq")
 player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 
-[node name="watering" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "animated_sprite_2d")]
+[node name="watering" type="Node" parent="StateMachine" unique_id=760322178 node_paths=PackedStringArray("player", "animated_sprite_2d", "collision_shape_2d")]
 script = ExtResource("9_vv2v8")
 player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+collision_shape_2d = NodePath("../../HitComponent/HitComponentCollisionShape2D")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=4157295]
 zoom = Vector2(2, 2)
 
-[node name="HitComponent" parent="." instance=ExtResource("10_uy7wp")]
+[node name="HitComponent" parent="." unique_id=498698130 instance=ExtResource("10_uy7wp")]
 current_tool = 1
 
-[node name="HitComponentCollisionShape2D" type="CollisionShape2D" parent="HitComponent"]
+[node name="HitComponentCollisionShape2D" type="CollisionShape2D" parent="HitComponent" unique_id=1130290978]
 position = Vector2(0, -3)
 shape = SubResource("CircleShape2D_uy7wp")
 debug_color = Color(0.8103928, 0.0021731996, 0.9871374, 0.41960785)
