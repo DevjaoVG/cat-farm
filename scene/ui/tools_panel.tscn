@@ -1,59 +1,53 @@
-[gd_scene load_steps=9 format=3 uid="uid://dm1rbp4qx61e4"]
+[gd_scene format=3 uid="uid://dm1rbp4qx61e4"]
 
 [ext_resource type="Theme" uid="uid://cy7m0lv0ptxcy" path="res://scene/ui/game_ui_theme.tres" id="1_mvffb"]
-[ext_resource type="Texture2D" uid="uid://bkinkvfg1uvt4" path="res://art/objects/basic_tools_and_meterials.png" id="2_3eg61"]
+[ext_resource type="Texture2D" uid="uid://bkinkvfg1uvt4" path="res://assets/game/objects/basic_tools_and_meterials.png" id="2_3eg61"]
 [ext_resource type="Script" uid="uid://dcejlhuniuet1" path="res://scene/ui/tools_panel.gd" id="2_3m4gr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3m4gr"]
 atlas = ExtResource("2_3eg61")
 region = Rect2(16, 0, 16, 16)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3eg61"]
-load_path = "res://.godot/imported/basic_tools_and_meterials.png-fe3b87a86047acad0ee681f8091b67a1.ctex"
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_ic3pl"]
-atlas = SubResource("CompressedTexture2D_3eg61")
+atlas = ExtResource("2_3eg61")
 region = Rect2(32, 0, 16, 16)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_isgxs"]
-load_path = "res://.godot/imported/basic_tools_and_meterials.png-fe3b87a86047acad0ee681f8091b67a1.ctex"
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_7cy8s"]
-atlas = SubResource("CompressedTexture2D_isgxs")
+atlas = ExtResource("2_3eg61")
 region = Rect2(0, 0, 16, 16)
 
-[node name="ToolsPanel" type="PanelContainer"]
+[node name="ToolsPanel" type="PanelContainer" unique_id=1088122489]
 offset_right = 108.0
 offset_bottom = 48.0
 theme = ExtResource("1_mvffb")
 theme_type_variation = &"DarkWoodPanel"
 script = ExtResource("2_3m4gr")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1932133276]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=63980346]
 layout_mode = 2
 
-[node name="ToolAxe" type="Button" parent="MarginContainer/HBoxContainer"]
+[node name="ToolAxe" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1478156630]
 custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 theme_type_variation = &"ToolButton"
 icon = SubResource("AtlasTexture_3m4gr")
 icon_alignment = 1
 
-[node name="ToolTilling" type="Button" parent="MarginContainer/HBoxContainer"]
+[node name="ToolTilling" type="Button" parent="MarginContainer/HBoxContainer" unique_id=737393868]
 custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 theme_type_variation = &"ToolButton"
 icon = SubResource("AtlasTexture_ic3pl")
 icon_alignment = 1
 
-[node name="ToolWateringCan" type="Button" parent="MarginContainer/HBoxContainer"]
+[node name="ToolWateringCan" type="Button" parent="MarginContainer/HBoxContainer" unique_id=377565283]
 custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 theme_type_variation = &"ToolButton"
