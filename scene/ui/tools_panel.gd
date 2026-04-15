@@ -15,3 +15,11 @@ func _on_tool_tilling_pressed() -> void:
 
 func _on_tool_watering_can_pressed() -> void:
 	ToolManager.selecte_tool(DataTypes.Tools.WaterCrops)
+
+
+func _on_seeds_wheat_pressed() -> void:
+	ToolManager.selecte_tool(DataTypes.Tools.PlantsWheat)
+
+
+func _on_seeds_tomato_pressed() -> void:
+	ToolManager.selecte_tool(DataTypes.Tools.PlantsTomato)

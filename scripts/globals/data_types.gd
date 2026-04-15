@@ -4,7 +4,9 @@ enum Tools {
 	None,
 	AxeWood,
 	TillGround,
-	WaterCrops
+	WaterCrops,
+	PlantsWheat,
+	PlantsTomato
 }
 
 enum GroundStates {

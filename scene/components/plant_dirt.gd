@@ -22,9 +22,14 @@ var distance: float
 #Verificando ferramenta
 func _unhandled_input(event: InputEvent) -> void: 
 	if event.is_action_pressed("hit"):
-		if ToolManager.selected_tool == DataTypes.Tools.AxeWood:
+		if ToolManager.selected_tool == DataTypes.Tools.PlantsWheat:
 			get_cell() 
-			add_plant_scene()
+			add_wheat_scene()
+		elif ToolManager.selected_tool == DataTypes.Tools.PlantsTomato:
+			get_cell() 
+			add_tomato_scene()
+		elif ToolManager.selected_tool == DataTypes.Tools.TillGround:
+			remove_crops()
 
 
 # Calculando o local do terreno
@@ -46,10 +51,27 @@ func get_cell() -> void:
 	#print("cellSourdIDDirt: ", dirt_cell_source_id, " Distance", distance)
 
 
-# adiciona terreno labrado
-func add_plant_scene() -> void:
-	if dirt_cell_source_id > 0:
-		dirt_tile_map.set_cells_terrain_connect([cell_position], terrain_set, terrain, true)
+# planta wheat
+func add_wheat_scene() -> void:
+	if distance < 20.0 and dirt_cell_source_id > 0:
 		var wheat_instance = wheat_plant_scene.instantiate() as Node2D
 		wheat_instance.global_position = local_cell_position
 		get_parent().find_child("CropsFields").add_child(wheat_instance)
+
+
+# planta tomato
+func add_tomato_scene() -> void:
+	if distance < 20.0 and dirt_cell_source_id > 0:
+		var tomato_instance = tomato_plant_scene.instantiate() as Node2D
+		tomato_instance.global_position = local_cell_position
+		get_parent().find_child("CropsFields").add_child(tomato_instance)
+
+
+#removendo plantaçao
+func remove_crops() -> void:
+	if distance < 20.0:
+		var crop_nodes = get_parent().find_child("CropsFields").get_children()
+		
+		for node: Node2D in crop_nodes:
+			if node.global_position == local_cell_position:
+				node.queue_free()
