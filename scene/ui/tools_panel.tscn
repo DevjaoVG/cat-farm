@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://cy7m0lv0ptxcy" path="res://scene/ui/game_ui_theme.tres" id="1_mvffb"]
 [ext_resource type="Texture2D" uid="uid://bkinkvfg1uvt4" path="res://assets/game/objects/basic_tools_and_meterials.png" id="2_3eg61"]
 [ext_resource type="Script" uid="uid://dcejlhuniuet1" path="res://scene/ui/tools_panel.gd" id="2_3m4gr"]
+[ext_resource type="Texture2D" uid="uid://gve5ek85be4t" path="res://assets/game/objects/basic_plants.png" id="4_ic3pl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3m4gr"]
 atlas = ExtResource("2_3eg61")
@@ -15,6 +16,14 @@ region = Rect2(32, 0, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_7cy8s"]
 atlas = ExtResource("2_3eg61")
 region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isgxs"]
+atlas = ExtResource("4_ic3pl")
+region = Rect2(2, 2, 12, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sy1nf"]
+atlas = ExtResource("4_ic3pl")
+region = Rect2(2, 18, 12, 13)
 
 [node name="ToolsPanel" type="PanelContainer" unique_id=1088122489]
 offset_right = 108.0
@@ -52,6 +61,20 @@ custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 theme_type_variation = &"ToolButton"
 icon = SubResource("AtlasTexture_7cy8s")
+icon_alignment = 1
+
+[node name="SeedsWheat" type="Button" parent="MarginContainer/HBoxContainer" unique_id=834977598]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_isgxs")
+icon_alignment = 1
+
+[node name="SeedsTomato" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1037367524]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_sy1nf")
 icon_alignment = 1
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/ToolAxe" to="." method="_on_tool_axe_pressed"]
