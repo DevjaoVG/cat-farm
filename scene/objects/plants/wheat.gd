@@ -2,7 +2,9 @@ extends Node2D
 
 var wheat_scene = preload("res://scene/objects/collectable/wheat.tscn")
 
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
 @onready var ground_cycle_component: GroundCycleComponent = $GroundCycleComponent
 @onready var hurt_component: HurtComponent = $HurtComponent
 
@@ -31,3 +33,4 @@ func on_harvesting() -> void:
 
 func on_hurt(hit_damage: int) -> void:
 	ground_cycle_component.watering = true
+	gpu_particles_2d.emitting = true

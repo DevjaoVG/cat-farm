@@ -5,6 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://chhmk3ageilmi" path="res://scene/components/hurt_component.tscn" id="2_4kxra"]
 [ext_resource type="PackedScene" uid="uid://dwclc7x077lg2" path="res://scene/components/ground_cycle_component.tscn" id="2_13lpr"]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_13lpr"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(3, 1, 1)
+angular_velocity_min = 290.06998
+angular_velocity_max = 290.06998
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = -2.2351742e-05
+gravity = Vector3(0, 50, 0)
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = -2.2351742e-06
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13lpr"]
 size = Vector2(13, 6)
 
@@ -12,10 +24,20 @@ size = Vector2(13, 6)
 script = ExtResource("1_13lpr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=876389865]
+position = Vector2(0, -3)
 texture = ExtResource("1_gkquh")
 hframes = 6
 vframes = 2
 frame = 1
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=633550355]
+modulate = Color(0.5695629, 0.8576829, 0.9819227, 1)
+self_modulate = Color(6.699801e-05, 0.9616857, 0.97697026, 1)
+position = Vector2(0, -9)
+emitting = false
+lifetime = 0.6
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_13lpr")
 
 [node name="GroundCycleComponent" parent="." unique_id=545796578 instance=ExtResource("2_13lpr")]
 initial_index_sprite = 1
@@ -24,5 +46,5 @@ initial_index_sprite = 1
 tool = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent" unique_id=443063844]
-position = Vector2(-0.5, 4)
+position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_13lpr")
