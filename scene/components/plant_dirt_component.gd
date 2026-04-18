@@ -29,6 +29,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_cell() 
 			add_tomato_scene()
 		elif ToolManager.selected_tool == DataTypes.Tools.TillGround:
+			get_cell()
 			remove_crops()
 
 
