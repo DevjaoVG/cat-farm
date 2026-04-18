@@ -17,7 +17,7 @@ var game_speed: float = 1 # TESTE
 
 signal game_time(time: float)
 signal time_tick(day: int, hour: int, minute: int)
-signal time_tick_day()
+signal time_tick_day(day: int)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,7 +27,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if current_hour == 22:
 		set_initial_minutes(current_day+1, initial_hour, initial_minute)
-		time_tick_day.emit()
+		time_tick_day.emit(current_day)
 
 	game_time.emit(time)
 	recalculate_time(delta)
