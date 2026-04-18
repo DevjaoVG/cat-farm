@@ -29,5 +29,5 @@ func on_harvesting() -> void:
 	get_parent().add_child(wheat_instance)
 	queue_free()
 
-func on_hurt() -> void:
-	pass
+func on_hurt(hit_damage: int) -> void:
+	ground_cycle_component.watering = true

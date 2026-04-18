@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://lq8262qqci71"]
+[gd_scene format=3 uid="uid://lq8262qqci71"]
 
 [ext_resource type="Script" uid="uid://qfwqjbynnpb6" path="res://scene/objects/plants/wheat.gd" id="1_13lpr"]
 [ext_resource type="Texture2D" uid="uid://gve5ek85be4t" path="res://assets/game/objects/basic_plants.png" id="1_gkquh"]
@@ -8,19 +8,21 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13lpr"]
 size = Vector2(13, 6)
 
-[node name="Wheat" type="Node2D"]
+[node name="Wheat" type="Node2D" unique_id=1839272399]
 script = ExtResource("1_13lpr")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=876389865]
 texture = ExtResource("1_gkquh")
 hframes = 6
 vframes = 2
 frame = 1
 
-[node name="GroundCycleComponent" parent="." instance=ExtResource("2_13lpr")]
+[node name="GroundCycleComponent" parent="." unique_id=545796578 instance=ExtResource("2_13lpr")]
+initial_index_sprite = 1
 
-[node name="HurtComponent" parent="." instance=ExtResource("2_4kxra")]
+[node name="HurtComponent" parent="." unique_id=563132060 instance=ExtResource("2_4kxra")]
+tool = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent" unique_id=443063844]
 position = Vector2(-0.5, 4)
 shape = SubResource("RectangleShape2D_13lpr")
