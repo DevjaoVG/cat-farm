@@ -1356,7 +1356,7 @@ animation_player = NodePath("../../AnimationPlayer")
 hit_component_collision = NodePath("../../HitComponent/HitComponentCollision")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=80626459]
-zoom = Vector2(3, 3)
+zoom = Vector2(2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1027107101]
 shape = SubResource("RectangleShape2D_lro0y")

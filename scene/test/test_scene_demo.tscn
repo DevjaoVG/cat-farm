@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cugx2xiq6xjdu" path="res://scene/characters/player_animation/player.tscn" id="2_fiugp"]
 [ext_resource type="TileSet" uid="uid://du8wbfogtyc4k" path="res://tileassets/house_tile_assets.tres" id="2_njqgh"]
 [ext_resource type="PackedScene" uid="uid://c0kgjysnrltui" path="res://scene/ui/game_screen.tscn" id="4_xgy20"]
+[ext_resource type="PackedScene" uid="uid://d3aenhlqewqkn" path="res://scene/components/tilling_dirt_component.tscn" id="6_xgy20"]
+[ext_resource type="PackedScene" uid="uid://y2mlmahqvhoc" path="res://scene/components/plant_dirt_component.tscn" id="7_dy73p"]
 
 [node name="TestSceneDemo" type="Node2D" unique_id=1632415706]
 y_sort_enabled = true
@@ -56,3 +58,14 @@ tile_set = ExtResource("1_g6ph4")
 position = Vector2(296, 168)
 
 [node name="GameScreen" parent="." unique_id=2008724705 instance=ExtResource("4_xgy20")]
+
+[node name="CropsFields" type="Node2D" parent="." unique_id=1579670747]
+
+[node name="TillingDirtComponent" parent="." unique_id=731906652 node_paths=PackedStringArray("player", "grass_tile_map", "dirt_tile_map") instance=ExtResource("6_xgy20")]
+player = NodePath("../Player")
+grass_tile_map = NodePath("../GameTileMap/Grass")
+dirt_tile_map = NodePath("../GameTileMap/Dirt")
+
+[node name="PlantDirtComponent" parent="." unique_id=612692219 node_paths=PackedStringArray("player", "dirt_tile_map") instance=ExtResource("7_dy73p")]
+player = NodePath("../Player")
+dirt_tile_map = NodePath("../GameTileMap/Dirt")
