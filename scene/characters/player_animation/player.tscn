@@ -1291,6 +1291,8 @@ size = Vector2(6, 2)
 radius = 4.1231055
 
 [node name="Player" type="CharacterBody2D" unique_id=1741957994]
+collision_layer = 2
+collision_mask = 36
 script = ExtResource("1_blxe8")
 
 [node name="BasicSprite" type="Sprite2D" parent="." unique_id=191989146]
