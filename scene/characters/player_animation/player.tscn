@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://crg5g1j5ie057" path="res://scene/characters/player_animation/walk.gd" id="5_x1kv6"]
 [ext_resource type="Script" uid="uid://dhl4bfu18sf2m" path="res://scene/characters/player_animation/tilling.gd" id="7_tnro6"]
 [ext_resource type="Script" uid="uid://pjhgu8ve2ecy" path="res://scene/characters/player_animation/chopping.gd" id="8_tnro6"]
+[ext_resource type="Script" uid="uid://b6psfn7rdtveg" path="res://scene/characters/player_animation/watering.gd" id="9_t70jy"]
 
 [sub_resource type="Animation" id="Animation_lro0y"]
 length = 0.001
@@ -891,7 +892,7 @@ tracks/2/keys = {
 tracks/3/type = "method"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("StateMachine/tilling")
+tracks/3/path = NodePath("StateMachine/watering")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -945,7 +946,7 @@ tracks/2/keys = {
 tracks/3/type = "method"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("StateMachine/tilling")
+tracks/3/path = NodePath("StateMachine/watering")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -999,7 +1000,7 @@ tracks/2/keys = {
 tracks/3/type = "method"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("StateMachine/tilling")
+tracks/3/path = NodePath("StateMachine/watering")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1053,7 +1054,7 @@ tracks/2/keys = {
 tracks/3/type = "method"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("StateMachine/tilling")
+tracks/3/path = NodePath("StateMachine/watering")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1182,6 +1183,29 @@ blend_point_3/node = SubResource("AnimationNodeAnimation_vwgqr")
 blend_point_3/pos = Vector2(1, 0)
 blend_mode = 1
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a768v"]
+animation = &"watering_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8401e"]
+animation = &"watering_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_37s0e"]
+animation = &"watering_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_velyx"]
+animation = &"watering_left"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_op2xx"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_a768v")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_1/node = SubResource("AnimationNodeAnimation_8401e")
+blend_point_1/pos = Vector2(0, -1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_37s0e")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_velyx")
+blend_point_3/pos = Vector2(-1, 0)
+blend_mode = 1
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lro0y"]
 advance_mode = 2
 advance_expression = "velocity"
@@ -1229,16 +1253,36 @@ switch_mode = 2
 advance_mode = 2
 advance_expression = "!is_used_tool"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ruahh"]
+advance_mode = 2
+advance_expression = "is_used_tool and current_tool == 3"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8lq1t"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "!is_used_tool"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4c5qo"]
+advance_mode = 2
+advance_expression = "is_used_tool and current_tool == 3"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_887tv"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "!is_used_tool"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ruahh"]
 states/chopping/node = SubResource("AnimationNodeBlendSpace2D_a768v")
-states/chopping/position = Vector2(488.66666, 295.7558)
+states/chopping/position = Vector2(432.66666, 295.00555)
 states/idle/node = SubResource("AnimationNodeBlendSpace2D_6kj58")
 states/idle/position = Vector2(366, 100.888885)
 states/tilling/node = SubResource("AnimationNodeBlendSpace2D_ouwl6")
 states/tilling/position = Vector2(301.99994, 295.85977)
 states/walk/node = SubResource("AnimationNodeBlendSpace2D_23hse")
 states/walk/position = Vector2(515.03705, 101.333336)
-transitions = ["idle", "walk", SubResource("AnimationNodeStateMachineTransition_lro0y"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_blxe8"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_wqxvp"), "idle", "tilling", SubResource("AnimationNodeStateMachineTransition_vwgqr"), "tilling", "idle", SubResource("AnimationNodeStateMachineTransition_8ovfd"), "walk", "tilling", SubResource("AnimationNodeStateMachineTransition_vxlu1"), "tilling", "walk", SubResource("AnimationNodeStateMachineTransition_x1kv6"), "walk", "chopping", SubResource("AnimationNodeStateMachineTransition_tnro6"), "idle", "chopping", SubResource("AnimationNodeStateMachineTransition_t70jy"), "chopping", "walk", SubResource("AnimationNodeStateMachineTransition_23hse"), "chopping", "idle", SubResource("AnimationNodeStateMachineTransition_6kj58")]
+states/watering/node = SubResource("AnimationNodeBlendSpace2D_op2xx")
+states/watering/position = Vector2(580.6667, 292.26486)
+transitions = ["idle", "walk", SubResource("AnimationNodeStateMachineTransition_lro0y"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_blxe8"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_wqxvp"), "idle", "tilling", SubResource("AnimationNodeStateMachineTransition_vwgqr"), "tilling", "idle", SubResource("AnimationNodeStateMachineTransition_8ovfd"), "walk", "tilling", SubResource("AnimationNodeStateMachineTransition_vxlu1"), "tilling", "walk", SubResource("AnimationNodeStateMachineTransition_x1kv6"), "walk", "chopping", SubResource("AnimationNodeStateMachineTransition_tnro6"), "idle", "chopping", SubResource("AnimationNodeStateMachineTransition_t70jy"), "chopping", "walk", SubResource("AnimationNodeStateMachineTransition_23hse"), "chopping", "idle", SubResource("AnimationNodeStateMachineTransition_6kj58"), "walk", "watering", SubResource("AnimationNodeStateMachineTransition_ruahh"), "watering", "walk", SubResource("AnimationNodeStateMachineTransition_8lq1t"), "idle", "watering", SubResource("AnimationNodeStateMachineTransition_4c5qo"), "watering", "idle", SubResource("AnimationNodeStateMachineTransition_887tv")]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lro0y"]
 size = Vector2(6, 2)
@@ -1274,6 +1318,7 @@ parameters/chopping/blend_position = Vector2(0, 0)
 parameters/idle/blend_position = Vector2(0, 0)
 parameters/tilling/blend_position = Vector2(0, 0)
 parameters/walk/blend_position = Vector2(0, 0)
+parameters/watering/blend_position = Vector2(0, 0)
 
 [node name="StateMachine" type="Node" parent="." unique_id=635623495 node_paths=PackedStringArray("initial_node_state")]
 script = ExtResource("4_8ovfd")
@@ -1289,17 +1334,26 @@ script = ExtResource("5_x1kv6")
 player = NodePath("../..")
 animationTree = NodePath("../../AnimationTree")
 
-[node name="tilling" type="Node" parent="StateMachine" unique_id=1610917771 node_paths=PackedStringArray("player", "animationTree", "animation_player")]
+[node name="tilling" type="Node" parent="StateMachine" unique_id=1610917771 node_paths=PackedStringArray("player", "animationTree", "animation_player", "hit_component_collision")]
 script = ExtResource("7_tnro6")
 player = NodePath("../..")
 animationTree = NodePath("../../AnimationTree")
 animation_player = NodePath("../../AnimationPlayer")
+hit_component_collision = NodePath("../../HitComponent/HitComponentCollision")
 
-[node name="chopping" type="Node" parent="StateMachine" unique_id=1855800755 node_paths=PackedStringArray("player", "animationTree", "animation_player")]
+[node name="chopping" type="Node" parent="StateMachine" unique_id=1855800755 node_paths=PackedStringArray("player", "animationTree", "animation_player", "hit_component_collision")]
 script = ExtResource("8_tnro6")
 player = NodePath("../..")
 animationTree = NodePath("../../AnimationTree")
 animation_player = NodePath("../../AnimationPlayer")
+hit_component_collision = NodePath("../../HitComponent/HitComponentCollision")
+
+[node name="watering" type="Node" parent="StateMachine" unique_id=618557956 node_paths=PackedStringArray("player", "animationTree", "animation_player", "hit_component_collision")]
+script = ExtResource("9_t70jy")
+player = NodePath("../..")
+animationTree = NodePath("../../AnimationTree")
+animation_player = NodePath("../../AnimationPlayer")
+hit_component_collision = NodePath("../../HitComponent/HitComponentCollision")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=80626459]
 zoom = Vector2(3, 3)

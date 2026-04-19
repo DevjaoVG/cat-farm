@@ -4,9 +4,10 @@ extends NodeState
 @export var animationTree: AnimationTree
 
 @export var animation_player: AnimationPlayer
-
+@export var hit_component_collision: CollisionShape2D
 
 var animation_finished: bool
+
 
 func on_animation_finished(): # Funçao chamado por AnimationPlayer
 	animation_finished = true
@@ -17,7 +18,15 @@ func _on_process(_delta : float) -> void:
 
 
 func _on_physics_process(_delta : float) -> void:
-	pass
+	# Reposicionando colisão com base na direação
+	if player.player_direction == Vector2.UP:
+		hit_component_collision.position = Vector2(0,-16)
+	elif player.player_direction == Vector2.RIGHT:
+		hit_component_collision.position = Vector2(7,-3)
+	elif player.player_direction == Vector2.DOWN:
+		hit_component_collision.position = Vector2(0,2)
+	elif player.player_direction == Vector2.LEFT:
+		hit_component_collision.position = Vector2(-7,-3)
 
 
 func _on_next_transitions() -> void:
