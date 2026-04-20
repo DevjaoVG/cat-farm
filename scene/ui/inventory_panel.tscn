@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://cy7m0lv0ptxcy" path="res://scene/ui/game_ui_theme.tres" id="1_hgt5h"]
 [ext_resource type="Script" uid="uid://bcipqcy4l41xw" path="res://scene/ui/inventory_panel.gd" id="2_7fxoo"]
 [ext_resource type="Texture2D" uid="uid://bkinkvfg1uvt4" path="res://assets/game/objects/basic_tools_and_meterials.png" id="3_tuue8"]
+[ext_resource type="Texture2D" uid="uid://gve5ek85be4t" path="res://assets/game/objects/basic_plants.png" id="4_atueq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7fxoo"]
 atlas = ExtResource("3_tuue8")
@@ -11,6 +12,14 @@ region = Rect2(0, 16, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_atueq"]
 atlas = ExtResource("3_tuue8")
 region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88qtr"]
+atlas = ExtResource("4_atueq")
+region = Rect2(80.60568, 0, 14.394318, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hi15f"]
+atlas = ExtResource("4_atueq")
+region = Rect2(82, 17, 12, 13)
 
 [node name="InventoryPanel" type="PanelContainer" unique_id=289935441]
 offset_right = 40.0
@@ -60,6 +69,44 @@ size_flags_vertical = 0
 texture = SubResource("AtlasTexture_atueq")
 
 [node name="LogLabel" type="Label" parent="MarginContainer/VBoxContainer/Log" unique_id=40247509]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+size_flags_stretch_ratio = 0.0
+theme_type_variation = &"InventoryLable"
+text = "0"
+
+[node name="Wheat" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=760052852]
+custom_minimum_size = Vector2(26, 32)
+layout_mode = 2
+theme_type_variation = &"InventoryPanel"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Wheat" unique_id=627677035]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = SubResource("AtlasTexture_88qtr")
+
+[node name="WheatLabel" type="Label" parent="MarginContainer/VBoxContainer/Wheat" unique_id=400812417]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+size_flags_stretch_ratio = 0.0
+theme_type_variation = &"InventoryLable"
+text = "0"
+
+[node name="Tomato" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1534253374]
+custom_minimum_size = Vector2(26, 32)
+layout_mode = 2
+theme_type_variation = &"InventoryPanel"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Tomato" unique_id=264163896]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = SubResource("AtlasTexture_hi15f")
+
+[node name="TomatoLabel" type="Label" parent="MarginContainer/VBoxContainer/Tomato" unique_id=1965950654]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
